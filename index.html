@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4-Team Wargame AI Trainer</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body class="antialiased">
+    <main class="main-container">
+        <section id="demo" class="space-y-8">
+            <h1 class="title">4-Team Wargame AI Training Environment</h1>
+            <div class="concept-card">
+                 <p class="subtitle">
+                    Blue & Red learn independently. Orange: defensive. Purple: aggressive.
+                </p>
+                <div class="grid-container">
+                    <div class="grid-col-1 flex-col-center">
+                        <div id="wargame-canvas-container" class="w-full">
+                            <div id="reward-overlay">
+                                <span id="blue-reward-text" class="text-blue-400">Blue: 0.00</span><br>
+                                <span id="red-reward-text" class="text-red-400">Red: 0.00</span>
+                            </div>
+                        </div>
+                        <div class="button-grid">
+                            <button id="demo-run-btn" class="btn btn-primary grid-col-span-2">Run Training (100 Games)</button>
+                            <button id="demo-pause-btn" class="btn btn-secondary grid-col-span-2">Pause Training</button>
+                            <button id="demo-showcase-btn" class="btn btn-secondary grid-col-span-2">Showcase Next Game</button>
+                            <button id="fullscreen-btn" class="btn btn-secondary grid-col-span-2">Toggle Fullscreen</button>
+                            <button id="save-ai-btn" class="btn btn-secondary">Save AI</button>
+                            <button id="load-ai-btn" class="btn btn-secondary">Load AI</button>
+                            <input type="file" id="load-ai-files" multiple accept=".json,.bin" class="hidden-input">
+                            <button id="demo-reset-btn" class="btn btn-secondary grid-col-span-2">Reset AI & Game</button>
+                        </div>
+                    </div>
+                    <div class="grid-col-1">
+                        <div class="mb-4 text-center ui-panel">
+                            <p><span id="demo-episode" class="font-bold">0</span> | WR: <span id="demo-winrate" class="font-bold">0%</span> | Turn: <span id="demo-turn" class="font-bold">1</span></p>
+                            <p><span id="demo-status" class="font-bold">Ready</span> | ε: <span id="demo-epsilon" class="font-bold">1.00</span></p>
+                            <div class="points-grid">
+                                <div><span class="text-blue-400">●</span> <span id="demo-blue-points" class="font-bold">50</span></div>
+                                <div><span class="text-red-400">●</span> <span id="demo-red-points" class="font-bold">50</span></div>
+                                <div><span class="text-orange-400">●</span> <span id="demo-orange-points" class="font-bold">50</span></div>
+                                <div><span class="text-purple-400">●</span> <span id="demo-purple-points" class="font-bold">50</span></div>
+                            </div>
+                        </div>
+                        <div class="strategy-panel">
+                            <h3 class="strategy-title">Strategies</h3>
+                            <div class="strategy-list">
+                                <div><span class="text-blue-500">●</span> Learning</div>
+                                <div><span class="text-red-500">●</span> Learning</div>
+                                <div><span class="text-orange-500">●</span> Defensive</div>
+                                <div><span class="text-purple-500">●</span> Aggressive</div>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="rewardChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="main.js" type="module"></script>
+</body>
+</html>
